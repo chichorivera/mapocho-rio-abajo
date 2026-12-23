@@ -21,15 +21,18 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="stylesheet" href="vendor/leaflet.css">
-<link rel="stylesheet" href="estilo.css?v=5">
+<link rel="stylesheet" href="estilo.css?v=6">
 </head>
 <body>
 <div id="mapa" aria-label="Mapa del río Mapocho y la cuenca del Maipo"></div>
 
 <header id="cabecera" class="flota">
+  <div>
   <h1>Río Abajo <a id="firma" href="https://jjrc.dev" target="_blank" rel="noopener">jjrc.dev</a></h1>
   <p id="subtitulo">Monitor Mapocho</p>
   <p id="estado" role="status"></p>
+  </div>
+  <button id="compartir" data-panel="compartir" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v8h14v-8"/></svg><span>Compartir</span></button>
 </header>
 
 <nav id="riel" class="flota" aria-label="Paneles">
@@ -94,7 +97,7 @@
 <div id="aviso" role="alert" hidden></div>
 <noscript>Este mapa necesita JavaScript.</noscript>
 <script src="vendor/leaflet.js"></script>
-<script src="datos.js?v=5"></script>
-<script src="app.js?v=5"></script>
+<script src="datos.js?v=6"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

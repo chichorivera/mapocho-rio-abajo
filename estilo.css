@@ -22,7 +22,17 @@ a{color:var(--rio);text-underline-offset:2px}
 .leaflet-bottom{margin-bottom:0}
 .leaflet-container .leaflet-control-attribution{font-size:11px;background:var(--fondo);color:var(--suave)}.leaflet-container .leaflet-control-attribution a{color:var(--rio)}
 
-#cabecera{top:12px;left:12px;padding:9px 16px 10px;max-width:440px;height:84px}
+#cabecera{top:12px;left:12px;padding:9px 8px 10px 16px;max-width:490px;height:84px;display:flex;align-items:center;gap:14px}
+#compartir{display:grid;justify-items:center;gap:3px;padding:8px 6px;border-radius:7px;font-size:12.5px;line-height:1.1;flex:none;color:var(--rio)}
+#compartir:hover{background:var(--alto)}
+#compartir[aria-expanded=true]{background:var(--acento);color:var(--sobre)}
+.redes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.redes a,.redes button{display:flex;align-items:center;gap:10px;min-height:46px;padding:8px 12px;border:1px solid var(--linea);border-radius:7px;color:var(--tinta);text-decoration:none;text-align:left}
+.redes a:hover,.redes button:hover{border-color:var(--acento);background:var(--alto)}
+.redes svg{width:20px;height:20px;flex:none;color:var(--rio)}
+.redes .marca{fill:currentColor;stroke:none}
+.redes .ancho{grid-column:1/-1}
+#panel-cuerpo .despues{margin-top:12px}
 h1{font:400 16px/1.25 Michroma,Inter,sans-serif;margin:0;display:flex;align-items:center;gap:9px}
 #firma{font-family:Michroma,Inter,sans-serif;font-size:11px;color:var(--rio);text-decoration:none}#firma:hover{text-decoration:underline}
 #subtitulo{margin:2px 0 0;font-size:14px;font-weight:400;line-height:1.3}
@@ -155,7 +165,7 @@ h3+.consejo{border:0}
 
 @media(max-width:860px){
  .solo-movil{display:grid!important}
- #cabecera{top:8px;left:8px;padding:7px 12px;max-width:calc(100vw - 70px)}h1{font-size:14px}
+ #cabecera{top:8px;left:8px;padding:7px 6px 7px 12px;gap:8px;max-width:calc(100vw - 70px)}h1{font-size:14px}
  #riel{top:auto;bottom:0;left:0;right:0;width:auto;grid-auto-flow:column;grid-auto-columns:1fr;border-radius:0;padding:3px 4px calc(3px + env(safe-area-inset-bottom));z-index:14}
  #riel button{padding:6px 0;font-size:12px}
  #pie{left:8px;right:8px;bottom:calc(66px + env(safe-area-inset-bottom));padding:6px 10px 7px}
