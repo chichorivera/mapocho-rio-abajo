@@ -31,7 +31,7 @@ function guardar(string $n, array $d): void { global $DIR; $t = "$DIR/$n.json.tm
 function toca(string $n, int $min): bool { global $DIR, $op; $f = "$DIR/$n.json"; return isset($op['todo']) || !is_file($f) || time() - filemtime($f) >= $min * 60 - 20; }
 function avisar(string $t): void {
   global $C, $op; echo "ALERTA: $t\n"; if (isset($op['prueba'])) return;
-  if ($C['alerta_correo']) @mail($C['alerta_correo'], '=?UTF-8?B?' . base64_encode('Monitor Mapocho') . '?=', $t, "Content-Type: text/plain; charset=UTF-8");
+  if ($C['alerta_correo']) @mail($C['alerta_correo'], '=?UTF-8?B?' . base64_encode('Río Abajo | Monitor Mapocho') . '?=', $t, "Content-Type: text/plain; charset=UTF-8");
   if ($C['telegram_token'] && $C['telegram_chat']) { $ch = curl_init("https://api.telegram.org/bot{$C['telegram_token']}/sendMessage"); curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 15, CURLOPT_POSTFIELDS => ['chat_id' => $C['telegram_chat'], 'text' => $t]]); curl_exec($ch); curl_close($ch); }
 }
 function paso(string $n, callable $f): void { try { $f(); echo date('H:i:s') . " $n listo\n"; } catch (Throwable $e) { fwrite(STDERR, date('H:i:s') . " $n falló: {$e->getMessage()}\n"); } }
