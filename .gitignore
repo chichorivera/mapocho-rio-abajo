@@ -1,0 +1,5 @@
+.DS_Store
+
+# Generado por el recolector
+data/*.json
+data/*.tmp

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Monitor Mapocho</title>
+<meta name="description" content="Mapa y monitoreo de las descargas de Los Bronces al río Mapocho, con mediciones, prensa y recomendaciones con fuente.">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div id="mapa" aria-label="Mapa del río Mapocho y la cuenca del Maipo"></div>
+
+<header id="cabecera" class="flota">
+  <h1>Monitor Mapocho</h1>
+  <p id="estado" role="status"></p>
+</header>
+
+<nav id="riel" class="flota" aria-label="Paneles">
+  <button data-panel="capas"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5zM3 12.5l9 5 9-5M3 17l9 5 9-5"/></svg><span>Capas</span></button>
+  <button data-panel="estacion"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>Estación</span></button>
+  <button data-panel="hechos"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/></svg><span>Hechos</span></button>
+  <button data-panel="consejos"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.500 8 8 9 4.500-1 8-4 8-9V6zM8.500 12l2.500 2.500 4.500-5"/></svg><span>Qué hacer</span></button>
+  <button data-panel="metodo"><svg viewBox="0 0 24 24"><path d="M12 11v6M12 7.500v.1M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/></svg><span>Método</span></button>
+  <button data-panel="prensa" class="solo-movil"><svg viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 12.500h7M7 16h4"/></svg><span>Prensa</span></button>
+</nav>
+
+<section id="panel" class="flota" hidden aria-live="off">
+  <header><h2 id="panel-titulo"></h2><button class="cerrar" aria-label="Cerrar panel"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
+  <div id="panel-cuerpo"></div>
+</section>
+
+<aside id="prensa" class="flota" aria-label="Prensa">
+  <header><h2>Prensa</h2><button class="cerrar" aria-label="Cerrar prensa"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
+  <div role="tablist" aria-label="Origen de las noticias">
+    <button role="tab" id="tab-nac" aria-controls="lista" data-ambito="nac" aria-selected="true">Nacional</button>
+    <button role="tab" id="tab-int" aria-controls="lista" data-ambito="int" aria-selected="false" tabindex="-1">Internacional</button>
+  </div>
+  <div id="enfoque"></div>
+  <label class="buscar"><span class="oculto">Buscar en titulares</span><input id="buscar" type="search" placeholder="Buscar en titulares o medios"></label>
+  <div id="lista" role="tabpanel" aria-labelledby="tab-nac" tabindex="0"></div>
+  <p id="prensa-pie"></p>
+</aside>
+<button id="abrir-prensa" class="flota" hidden><svg viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 12.500h7M7 16h4"/></svg><span>Prensa</span><b id="nuevas" hidden></b></button>
+
+<section id="pie" class="flota" aria-label="Línea de tiempo">
+  <div id="barra">
+    <div id="modos" role="group" aria-label="Período">
+      <button data-h="0" aria-pressed="true">Lo ocurrido</button>
+      <span class="sep">Escenarios</span>
+      <button data-h="0.5" aria-pressed="false">6 meses</button><button data-h="1" aria-pressed="false">1 año</button><button data-h="2" aria-pressed="false">2 años</button><button data-h="5" aria-pressed="false">5 años</button><button data-h="10" aria-pressed="false">10 años</button>
+    </div>
+    <button id="plegar" aria-expanded="true" aria-label="Plegar línea de tiempo"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+  </div>
+  <div id="tiempo">
+    <div id="lectura">
+      <button id="play" aria-label="Reproducir"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></button>
+      <div><strong id="fecha"></strong><span id="resumen"></span></div>
+      <select id="metal" aria-label="Metal"><option value="mn">Manganeso disuelto</option><option value="cu">Cobre total</option></select>
+    </div>
+    <div id="pista">
+      <svg id="traza" aria-hidden="true" preserveAspectRatio="none"></svg>
+      <div id="marcas"></div>
+      <input id="cursor" type="range" step="1" aria-label="Fecha y hora">
+    </div>
+    <div id="ejes"></div>
+  </div>
+  <div id="futuro" hidden></div>
+</section>
+
+<div id="leyenda" class="flota"></div>
+<div id="zoom" class="flota">
+  <button data-z="1" aria-label="Acercar"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button data-z="-1" aria-label="Alejar"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+  <button id="todo" aria-label="Ver toda la cuenca" title="Ver toda la cuenca"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button id="limpio" aria-label="Ocultar los paneles" aria-pressed="false" title="Ocultar los paneles (H)"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg></button>
+</div>
+<div id="aviso" role="alert" hidden></div>
+<noscript>Este mapa necesita JavaScript.</noscript>
+<script src="vendor/leaflet.js"></script>
+<script src="datos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
