@@ -22,7 +22,7 @@ function bajar(string $url, string $clave): string {
   $ch = curl_init($url);
   curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => true, CURLOPT_MAXREDIRS => 4, CURLOPT_TIMEOUT => 40, CURLOPT_CONNECTTIMEOUT => 10,
     CURLOPT_PROTOCOLS => CURLPROTO_HTTPS, CURLOPT_REDIR_PROTOCOLS => CURLPROTO_HTTPS, CURLOPT_ENCODING => '', CURLOPT_USERAGENT => 'MonitorMapocho/1.0' . ($C['contacto'] ? " ({$C['contacto']})" : '')]);
-  $r = curl_exec($ch); $s = curl_getinfo($ch, CURLINFO_RESPONSE_CODE); $e = curl_error($ch); curl_close($ch);
+  $r = curl_exec($ch); $s = curl_getinfo($ch, CURLINFO_RESPONSE_CODE); $e = curl_error($ch);
   if ($r === false || $s !== 200) throw new RuntimeException("$clave: HTTP $s $e");
   return $r;
 }
@@ -32,7 +32,7 @@ function toca(string $n, int $min): bool { global $DIR, $op; $f = "$DIR/$n.json"
 function avisar(string $t): void {
   global $C, $op; echo "ALERTA: $t\n"; if (isset($op['prueba'])) return;
   if ($C['alerta_correo']) @mail($C['alerta_correo'], '=?UTF-8?B?' . base64_encode('Río Abajo | Monitor Mapocho') . '?=', $t, "Content-Type: text/plain; charset=UTF-8");
-  if ($C['telegram_token'] && $C['telegram_chat']) { $ch = curl_init("https://api.telegram.org/bot{$C['telegram_token']}/sendMessage"); curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 15, CURLOPT_POSTFIELDS => ['chat_id' => $C['telegram_chat'], 'text' => $t]]); curl_exec($ch); curl_close($ch); }
+  if ($C['telegram_token'] && $C['telegram_chat']) { $ch = curl_init("https://api.telegram.org/bot{$C['telegram_token']}/sendMessage"); curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 15, CURLOPT_POSTFIELDS => ['chat_id' => $C['telegram_chat'], 'text' => $t]]); curl_exec($ch); }
 }
 function paso(string $n, callable $f): void { try { $f(); echo date('H:i:s') . " $n listo\n"; } catch (Throwable $e) { fwrite(STDERR, date('H:i:s') . " $n falló: {$e->getMessage()}\n"); } }
 

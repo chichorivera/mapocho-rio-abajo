@@ -8,7 +8,14 @@ Sitio en HTML, CSS y JS sin compilación. El recolector es un solo archivo PHP.
     php -S localhost:8000
 Luego abre http://localhost:8000. No abras index.html con doble clic: OpenStreetMap puede bloquear el mapa.
 
-## Publicar
+## Publicar en Railway
+Cada push a `main` publica en https://rioabajo.jjrc.dev/. El `Dockerfile` sirve el sitio con Caddy y ejecuta el recolector cada 5 minutos. La carpeta `recolector/` no queda accesible desde la web.
+
+- **Alertas:** define `TELEGRAM_TOKEN` y `TELEGRAM_CHAT` como variables del servicio. El correo no funciona ahí porque el contenedor no tiene servidor de correo.
+- **Historial:** monta un volumen en `/app/publico/data` para conservar los datos entre publicaciones. Sin volumen se descargan de nuevo en cada una, y se pierden las noticias de más de 14 días.
+- **Archivos nuevos:** si agregas uno al sitio, súmalo también al `Dockerfile`.
+
+## Publicar en otro hosting
 1. Sube toda la carpeta a tu hosting (PHP 8.0 o superior con curl, zip, dom y simplexml).
 2. Si quieres alertas por correo o Telegram, copia `recolector/config.local.ejemplo.php` como `recolector/config.local.php` y complétalo. Git lo ignora: súbelo a mano al hosting.
 3. Agrega en cron:

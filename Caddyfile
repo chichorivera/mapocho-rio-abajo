@@ -1,0 +1,17 @@
+{
+	admin off
+	auto_https off
+}
+:{$PORT:8080} {
+	root * {$PUBLICO:/app/publico}
+	encode gzip
+	header X-Content-Type-Options nosniff
+	header Referrer-Policy strict-origin-when-cross-origin
+	@fijos path /vendor/* *.jpg *.png
+	header @fijos Cache-Control "public, max-age=86400"
+	@pagina path / /index.html /data/*
+	header @pagina Cache-Control no-cache
+	@temporales path *.tmp
+	respond @temporales 404
+	file_server
+}
