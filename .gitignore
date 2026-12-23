@@ -3,3 +3,6 @@
 # Generado por el recolector
 data/*.json
 data/*.tmp
+
+# Configuración privada: token y correo
+recolector/config.local.php

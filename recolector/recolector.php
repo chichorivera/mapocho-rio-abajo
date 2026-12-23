@@ -5,6 +5,7 @@ declare(strict_types=1);
 if (PHP_SAPI !== 'cli') { http_response_code(403); exit; }
 date_default_timezone_set('America/Santiago');
 $C = require __DIR__ . '/config.php';
+if (is_file(__DIR__ . '/config.local.php')) $C = array_replace($C, require __DIR__ . '/config.local.php');
 $DIR = dirname(__DIR__) . '/data';
 $op = getopt('', ['todo', 'prueba:', 'salida:']);
 if (isset($op['salida'])) $DIR = $op['salida'];

@@ -8,12 +8,12 @@ Luego abre http://localhost:8000. No abras index.html con doble clic: OpenStreet
 
 ## Publicar
 1. Sube toda la carpeta a tu hosting (PHP 8.0 o superior con curl, zip, dom y simplexml).
-2. Edita `recolector/config.php` si quieres alertas por correo o Telegram.
+2. Si quieres alertas por correo o Telegram, copia `recolector/config.local.ejemplo.php` como `recolector/config.local.php` y complétalo. Git lo ignora: súbelo a mano al hosting.
 3. Agrega en cron:
     `*/5 * * * * php /ruta/al/sitio/recolector/recolector.php >> /ruta/privada/monitor.log 2>&1`
 4. Ejecuta una vez `php recolector/recolector.php --todo` y revisa que aparezcan archivos en `data/`.
 
-En Nginx o Netlify no se aplica `recolector/.htaccess`: deja esa carpeta fuera del directorio público, porque config.php puede tener tu token.
+En Nginx o Netlify no se aplica `recolector/.htaccess`: deja esa carpeta fuera del directorio público, porque config.local.php puede tener tu token.
 
 ## Qué se actualiza
 | Dato | Fuente | Cada |
